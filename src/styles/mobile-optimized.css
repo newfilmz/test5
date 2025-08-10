@@ -1,0 +1,393 @@
+/* Mobile-optimized styles for video player */
+
+/* Base mobile styles */
+@media (max-width: 768px) {
+  /* Video player container */
+  .video-player-container {
+    border-radius: 0 !important;
+    margin: 0 -1rem;
+    width: calc(100% + 2rem);
+  }
+
+  /* Mobile controls */
+  .mobile-controls {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Larger touch targets */
+  .mobile-controls button {
+    min-width: 48px !important;
+    min-height: 48px !important;
+    padding: 12px !important;
+    margin: 0 2px !important;
+  }
+
+  /* Mobile timeline */
+  .mobile-controls .slider {
+    height: 8px !important;
+  }
+
+  .mobile-controls .slider::-webkit-slider-thumb {
+    width: 20px !important;
+    height: 20px !important;
+    border: 3px solid #fff !important;
+  }
+
+  .mobile-controls .slider::-moz-range-thumb {
+    width: 20px !important;
+    height: 20px !important;
+    border: 3px solid #fff !important;
+  }
+
+  /* Mobile text */
+  .mobile-controls .text-xs {
+    font-size: 12px !important;
+  }
+
+  .mobile-controls .text-sm {
+    font-size: 14px !important;
+  }
+
+  /* Mobile cards and dialogs */
+  .mobile-controls .bg-black {
+    background-color: rgba(0, 0, 0, 0.95) !important;
+  }
+
+  .mobile-controls .border-gray-700 {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* Mobile popup menus */
+  .mobile-controls .absolute {
+    z-index: 1000 !important;
+  }
+
+  .mobile-controls .w-32 {
+    width: 8rem !important;
+  }
+
+  .mobile-controls .w-48 {
+    width: 12rem !important;
+  }
+
+  /* Mobile buttons */
+  .mobile-controls .btn {
+    touch-action: manipulation;
+  }
+
+  /* Hide non-essential elements on mobile */
+  .mobile-hide {
+    display: none !important;
+  }
+
+  /* Center play button for mobile */
+  .mobile-center-play {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 50% !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+
+  .mobile-center-play svg {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* Mobile loading spinner */
+  .mobile-loading-spinner {
+    width: 48px !important;
+    height: 48px !important;
+    border-width: 4px !important;
+  }
+
+  /* Mobile error display */
+  .mobile-error-card {
+    margin: 1rem !important;
+    border-radius: 12px !important;
+  }
+
+  .mobile-error-card .text-xl {
+    font-size: 18px !important;
+  }
+
+  .mobile-error-card .text-sm {
+    font-size: 14px !important;
+  }
+
+  /* Mobile metadata display */
+  .mobile-metadata {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  .mobile-metadata .grid {
+    gap: 1rem !important;
+  }
+
+  .mobile-metadata .text-center p-3 {
+    padding: 0.75rem !important;
+  }
+
+  /* Mobile analysis and recommendations */
+  .mobile-analysis-card {
+    margin: 1rem !important;
+    border-radius: 12px !important;
+  }
+
+  .mobile-analysis-card .text-sm {
+    font-size: 14px !important;
+  }
+
+  .mobile-analysis-card .text-xs {
+    font-size: 12px !important;
+  }
+
+  /* Mobile playlist manager */
+  .mobile-playlist-card {
+    margin: 1rem !important;
+    border-radius: 12px !important;
+  }
+
+  .mobile-playlist-card .space-y-3 > * + * {
+    margin-top: 0.75rem !important;
+  }
+
+  /* Mobile video browser */
+  .mobile-browser-card {
+    margin: 1rem !important;
+    border-radius: 12px !important;
+  }
+
+  .mobile-browser-card .grid {
+    gap: 1rem !important;
+  }
+
+  .mobile-browser-card .aspect-video {
+    border-radius: 8px !important;
+  }
+
+  /* Mobile tabs */
+  .mobile-tabs .tabs-list {
+    grid-cols: 1 !important;
+    gap: 0.5rem !important;
+  }
+
+  .mobile-tabs .tabs-trigger {
+    padding: 0.75rem 1rem !important;
+    font-size: 14px !important;
+  }
+
+  /* Mobile form inputs */
+  .mobile-input {
+    height: 40px !important;
+    font-size: 16px !important; /* Prevents zoom on iOS */
+  }
+
+  .mobile-select {
+    height: 40px !important;
+    font-size: 16px !important;
+  }
+
+  /* Mobile badges */
+  .mobile-badge {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+  }
+
+  /* Mobile safe area handling */
+  .mobile-safe-area {
+    padding-bottom: env(safe-area-inset-bottom) !important;
+  }
+
+  /* Landscape mobile optimizations */
+  @media (max-width: 768px) and (orientation: landscape) {
+    .video-player-container {
+      max-height: 70vh !important;
+    }
+
+    .mobile-controls {
+      padding: 8px 12px !important;
+    }
+
+    .mobile-center-play {
+      width: 60px !important;
+      height: 60px !important;
+    }
+
+    .mobile-center-play svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  /* Even larger touch targets */
+  .mobile-controls button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 10px !important;
+  }
+
+  /* Compact timeline */
+  .mobile-controls .text-xs.min-w-\[40px\] {
+    min-width: 35px !important;
+    font-size: 10px !important;
+  }
+
+  /* Smaller popup menus */
+  .mobile-controls .w-32 {
+    width: 6rem !important;
+  }
+
+  .mobile-controls .w-48 {
+    width: 10rem !important;
+  }
+
+  /* Compact buttons */
+  .mobile-controls .btn {
+    padding: 8px !important;
+  }
+
+  .mobile-controls svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* Hide more elements on very small screens */
+  .mobile-small-hide {
+    display: none !important;
+  }
+
+  /* More compact text */
+  .mobile-compact-text {
+    font-size: 11px !important;
+  }
+
+  /* Smaller center play button */
+  .mobile-center-play {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .mobile-center-play svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .mobile-controls {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .mobile-controls button {
+    border-width: 0.5px !important;
+  }
+
+  .mobile-controls .slider {
+    -webkit-appearance: none;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  .mobile-controls button:hover {
+    transform: none !important;
+  }
+
+  /* Better touch feedback */
+  .mobile-controls button:active {
+    transform: scale(0.95) !important;
+    transition: transform 0.1s ease !important;
+  }
+
+  /* Larger clickable areas */
+  .mobile-controls .clickable-area {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  /* Disable transitions that don't work well on touch */
+  .mobile-controls * {
+    transition: none !important;
+  }
+
+  /* Re-enable only essential transitions */
+  .mobile-controls .transition-transform {
+    transition: transform 0.2s ease !important;
+  }
+}
+
+/* Dark mode optimizations for mobile */
+@media (max-width: 768px) and (prefers-color-scheme: dark) {
+  .mobile-controls {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent) !important;
+  }
+
+  .mobile-controls .bg-black {
+    background-color: rgba(0, 0, 0, 0.98) !important;
+  }
+
+  .mobile-controls .text-white {
+    color: rgba(255, 255, 255, 0.95) !important;
+  }
+
+  .mobile-controls .border-gray-700 {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
+/* Accessibility improvements for mobile */
+@media (max-width: 768px) {
+  /* High contrast mode */
+  @media (prefers-contrast: high) {
+    .mobile-controls {
+      background: linear-gradient(to top, #000, transparent) !important;
+      border: 2px solid #fff !important;
+    }
+
+    .mobile-controls button {
+      border: 2px solid #fff !important;
+    }
+
+    .mobile-controls .text-white {
+      color: #fff !important;
+      font-weight: bold !important;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-controls * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Focus indicators */
+  .mobile-controls button:focus-visible {
+    outline: 3px solid #fff !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Screen reader only content */
+  .mobile-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}

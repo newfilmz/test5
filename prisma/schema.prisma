@@ -1,0 +1,169 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  preferences     UserPreferences?
+  playlists       Playlist[]
+  videoHistory    VideoHistory[]
+}
+
+model UserPreferences {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Video player preferences
+  defaultVolume          Float    @default(0.5)
+  defaultPlaybackRate    Float    @default(1.0)
+  defaultSubtitleLanguage String  @default("English")
+  theme                  String   @default("auto") // light, dark, auto
+  autoplay               Boolean  @default(false)
+  loop                   Boolean  @default(false)
+  highContrast           Boolean  @default(false)
+  reducedMotion          Boolean  @default(false)
+  keyboardShortcuts      Boolean  @default(true)
+  
+  // Subtitle preferences
+  subtitleSize           String   @default("Medium")
+  subtitleColor          String   @default("White")
+  subtitleBackground     String   @default("Black")
+  subtitleFontSize       Float    @default(6.5)
+  subtitleBackgroundOpacity Int   @default(70)
+  subtitlePosition       Int      @default(54)
+  subtitleTiming         Float    @default(2.5)
+  subtitleFontFamily     String   @default("sans-serif")
+  subtitleTextOpacity    Int      @default(100)
+  subtitleEdgeStyle      String   @default("none")
+  
+  // Accessibility preferences
+  highContrastIntensity  Float    @default(0.5)
+  focusIndicator         Boolean  @default(true)
+  skipInterval           Int      @default(10)
+  volumeBoost            Float    @default(1.0)
+  normalizeAudio         Boolean  @default(false)
+  monoAudio              Boolean  @default(false)
+  
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model Playlist {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  isPublic    Boolean  @default(false)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relations
+  videos      PlaylistVideo[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PlaylistVideo {
+  id         String   @id @default(cuid())
+  playlistId String
+  videoId    String
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  video      Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  order      Int      @default(0)
+  
+  createdAt  DateTime @default(now())
+  
+  @@unique([playlistId, videoId])
+}
+
+model Video {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  src          String   @unique
+  poster       String?
+  duration     Int?     // Duration in seconds
+  width        Int?
+  height       Int?
+  format       String?
+  size         Int?     // Size in bytes
+  bitrate      Int?
+  fps          Float?
+  hasAudio     Boolean  @default(true)
+  hasVideo     Boolean  @default(true)
+  thumbnailUrl String?
+  
+  // Relations
+  playlists    PlaylistVideo[]
+  history      VideoHistory[]
+  metadata     VideoMetadata?
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model VideoHistory {
+  id           String   @id @default(cuid())
+  userId       String
+  videoId      String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video        Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  
+  // Playback data
+  currentTime  Float    @default(0)
+  duration     Float?
+  volume       Float    @default(0.5)
+  playbackRate Float    @default(1.0)
+  isMuted      Boolean  @default(false)
+  
+  // Statistics
+  watchCount   Int      @default(1)
+  totalWatchTime Int     @default(0) // Total time watched in seconds
+  lastWatched  DateTime @default(now())
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  @@unique([userId, videoId])
+}
+
+model VideoMetadata {
+  id           String   @id @default(cuid())
+  videoId      String   @unique
+  video        Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  
+  // AI-generated metadata
+  summary      String?
+  tags         String?  // JSON string array of tags
+  categories   String?  // JSON string array of categories
+  sentiment    String?  // positive, negative, neutral
+  complexity   String?  // simple, medium, complex
+  topics       String?  // JSON string array of topics
+  keywords     String?  // JSON string array of keywords
+  
+  // Content analysis
+  hasSubtitles Boolean  @default(false)
+  hasCaptions  Boolean  @default(false)
+  language     String?
+  quality      String?  // low, medium, high
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
